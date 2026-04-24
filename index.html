@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastas Normandía — Pastas Artesanales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rojo-pasta: #b83b2a;
+    --rojo-suave: #d64b2e;
+    --ocre: #e6b17e;
+    --crema: #fff5eb;
+    --mostaza: #f4c28d;
+    --texto: #2c1810;
+    --gris: #5a3e35;
+    --verde-albahaca: #6b8c5c;
+    --whatsapp: #25D366;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(255,245,235,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(184,59,42,0.12);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rojo-pasta);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .logo-icon { font-size: 1.6rem; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--gris);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--rojo-pasta); }
+
+  .nav-carrito {
+    background: var(--rojo-pasta);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    transition: background 0.2s !important;
+  }
+  .nav-carrito:hover { background: var(--rojo-suave) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 3rem;
+    padding-top: 5rem;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--mostaza);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-block;
+    background: #fff;
+    color: var(--rojo-pasta);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--rojo-pasta);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--rojo-pasta);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ocre);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--gris);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--rojo-pasta);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rojo-suave); transform: translateY(-2px); }
+
+  .btn-secondary {
+    color: var(--rojo-pasta);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 0.7rem; }
+
+  /* PRODUCTOS HERO */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pastas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 180px);
+    gap: 1.5rem;
+  }
+
+  .pasta-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1.5px solid rgba(184,59,42,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .pasta-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(184,59,42,0.12); }
+
+  .pasta-emoji { font-size: 3.5rem; display: block; margin-bottom: 0.5rem; }
+  .pasta-nombre { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--rojo-pasta); }
+  .pasta-precio { font-size: 0.85rem; color: var(--gris); margin-top: 0.2rem; }
+
+  .pasta-card:nth-child(2) { margin-top: 2rem; }
+  .pasta-card:nth-child(4) { margin-top: -2rem; }
+
+  /* STATS */
+  .stats {
+    background: var(--rojo-pasta);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 2rem 3rem;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    padding: 1rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ocre);
+    display: block;
+  }
+  .stat-label { font-size: 0.85rem; opacity: 0.8; margin-top: 0.2rem; }
+
+  /* CATALOGO */
+  .section {
+    padding: 5rem 3rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--rojo-pasta);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header p {
+    color: var(--gris);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .filtros {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filtro-btn {
+    background: #fff;
+    border: 1.5px solid rgba(184,59,42,0.2);
+    color: var(--gris);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filtro-btn:hover, .filtro-btn.activo {
+    background: var(--rojo-pasta);
+    color: #fff;
+    border-color: var(--rojo-pasta);
+  }
+
+  .catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .producto {
+    background: #fff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1.5px solid rgba(184,59,42,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .producto:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(184,59,42,0.1); }
+
+  .producto-img {
+    background: var(--mostaza);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+
+  .producto-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--verde-albahaca);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .producto-info { padding: 1.2rem 1.4rem 1.4rem; }
+
+  .producto-nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 0.3rem;
+  }
+
+  .producto-origen {
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .producto-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .producto-precio {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--rojo-pasta);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .producto-precio span {
+    font-size: 0.8rem;
+    color: var(--gris);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+
+  .agregar-btn {
+    background: var(--rojo-pasta);
+    color: #fff;
+    border: none;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .agregar-btn:hover { background: var(--rojo-suave); transform: scale(1.1); }
+  .agregar-btn:active { transform: scale(0.95); }
+
+  /* HORARIOS */
+  .horarios {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.5rem 2rem;
+    margin: 2rem auto 0;
+    max-width: 800px;
+    text-align: center;
+    border: 2px solid var(--mostaza);
+  }
+
+  .horarios h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rojo-pasta);
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .horarios p {
+    color: var(--gris);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .horarios .telefono {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rojo-pasta);
+    margin-top: 0.8rem;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .horarios .telefono:hover {
+    color: var(--rojo-suave);
+  }
+
+  /* BANNER PROMOCIONAL */
+  .banner-estacional {
+    background: linear-gradient(135deg, #d64b2e 0%, #b83b2a 100%);
+    color: #fff;
+    border-radius: 2rem;
+    padding: 3rem;
+    max-width: 1100px;
+    margin: 0 auto 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .banner-texto h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .banner-texto p { opacity: 0.9; font-size: 0.95rem; max-width: 380px; line-height: 1.6; }
+
+  .banner-frutas { font-size: 4rem; letter-spacing: 0.5rem; }
+
+  .btn-banner {
+    background: #fff;
+    color: #d64b2e;
+    padding: 0.8rem 1.8rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-top: 1.2rem;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .btn-banner:hover { transform: translateY(-2px); }
+
+  /* PROCESO ARTESANAL */
+  .proceso {
+    background: var(--mostaza);
+    padding: 5rem 3rem;
+  }
+
+  .proceso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .paso {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .paso-icono {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    background: #fff;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    border: 2px solid rgba(184,59,42,0.15);
+  }
+
+  .paso h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--rojo-pasta);
+    margin-bottom: 0.5rem;
+  }
+
+  .paso p { font-size: 0.88rem; color: var(--gris); line-height: 1.7; }
+
+  /* TESTIMONIOS */
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .testimonio {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.8rem;
+    border: 1.5px solid rgba(184,59,42,0.08);
+  }
+
+  .estrellas { color: #f4a261; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.1rem; }
+
+  .testimonio p {
+    font-size: 0.92rem;
+    color: var(--gris);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .testimonio-autor {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    background: var(--mostaza);
+    border: 2px solid rgba(184,59,42,0.2);
+  }
+
+  .autor-nombre { font-weight: 500; font-size: 0.9rem; color: var(--texto); }
+  .autor-ciudad { font-size: 0.78rem; color: var(--gris); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--rojo-pasta);
+    color: #fff;
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .newsletter p { opacity: 0.85; margin-bottom: 2rem; font-size: 1rem; }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0.8rem;
+    max-width: 440px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.85rem 1.4rem;
+    border-radius: 2rem;
+    border: none;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.6); }
+
+  .newsletter-form button {
+    background: var(--ocre);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: #e8894a; }
+
+  /* FOOTER */
+  footer {
+    background: #1b1b1b;
+    color: rgba(255,255,255,0.7);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .footer-desc { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+
+  footer h5 {
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 0.6rem; }
+  footer ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  footer ul a:hover { color: var(--rojo-suave); }
+
+  .footer-bottom {
+    background: #111;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.2rem 3rem;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* NOTIFICACION */
+  .notif {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    background: var(--verde-albahaca);
+    color: #fff;
+    padding: 0.9rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(184,59,42,0.3);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .notif.show { transform: translateY(0); opacity: 1; }
+
+  /* BOTON WHATSAPP FLOTANTE */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--whatsapp);
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 150;
+    animation: pulse 2s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 8rem 1.5rem 3rem; }
+    .hero::before { top: -80px; right: -80px; width: 350px; height: 350px; }
+    .hero-btns { justify-content: center; }
+    .pastas-grid { grid-template-columns: repeat(2, 140px); }
+    .pasta-card:nth-child(2), .pasta-card:nth-child(4) { margin-top: 0; }
+    .stats { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .stat:last-child { border-bottom: none; }
+    .section { padding: 3rem 1.5rem; }
+    .banner-estacional { padding: 2rem; }
+    .proceso { padding: 3rem 1.5rem; }
+    footer { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .whatsapp-float {
+      width: 50px;
+      height: 50px;
+      font-size: 1.6rem;
+      bottom: 1rem;
+      right: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-icon">🍝</span> Pastas Normandía</a>
+  <ul>
+    <li><a href="#catalogo">Pastas</a></li>
+    <li><a href="#proceso">Elaboración</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#" class="nav-carrito">🛒 Carrito (0)</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🍅 Elaboración 100% artesanal</div>
+    <h1>Pastas frescas,<br><em>como las de la nonna</em><br>a tu mesa</h1>
+    <p>Amasamos a mano cada día con ingredientes de primera calidad. Sorrentinos, ñoquis y salsas caseras que te transportan a la infancia.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver pastas →</a>
+      <a href="#proceso" class="btn-secondary">Nuestra historia →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="pastas-grid">
+      <div class="pasta-card">
+        <span class="pasta-emoji">🥟</span>
+        <div class="pasta-nombre">Sorrentinos</div>
+        <div class="pasta-precio">$15.000/doc</div>
+      </div>
+      <div class="pasta-card">
+        <span class="pasta-emoji">🍖</span>
+        <div class="pasta-nombre">Salsa boloñesa</div>
+        <div class="pasta-precio">$6.500/pote</div>
+      </div>
+      <div class="pasta-card">
+        <span class="pasta-emoji">🥔</span>
+        <div class="pasta-nombre">Ñoquis</div>
+        <div class="pasta-precio">$6.000/½kg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">+5</span>
+    <div class="stat-label">Variedades de pastas</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">40 años</span>
+    <div class="stat-label">De tradición familiar</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">24hs</span>
+    <div class="stat-label">Frescura garantizada</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1.800+</span>
+    <div class="stat-label">Clientes felices</div>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section class="section" id="catalogo">
+  <div class="section-header">
+    <h2>Nuestras pastas artesanales</h2>
+    <p>Elaboradas a mano con ingredientes frescos y mucho amor, tal como las hacía la nonna.</p>
+  </div>
+
+  <div class="filtros">
+    <button class="filtro-btn activo" onclick="filtrar(this, 'todos')">Todos</button>
+    <button class="filtro-btn" onclick="filtrar(this, 'sorrentinos')">🥟 Sorrentinos</button>
+    <button class="filtro-btn" onclick="filtrar(this, 'noquis')">🥔 Ñoquis</button>
+    <button class="filtro-btn" onclick="filtrar(this, 'salsas')">🍖 Salsas</button>
+    <button class="filtro-btn" onclick="filtrar(this, 'promo')">⭐ Promos</button>
+  </div>
+
+  <div class="catalogo-grid" id="catalogo-grid">
+
+    <!-- Sorrentinos Jamón y Queso -->
+    <div class="producto" data-cat="sorrentinos promo">
+      <div class="producto-img">🥟
+        <span class="producto-badge">Más vendido</span>
+      </div>
+      <div class="producto-info">
+        <div class="producto-nombre">Sorrentinos Jamón & Queso</div>
+        <div class="producto-origen">📍 Masa fresca, relleno cremoso</div>
+        <div class="producto-footer">
+          <div class="producto-precio">$15.000 <span>/ docena</span></div>
+          <button class="agregar-btn" onclick="agregar(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sorrentinos de Osobuco -->
+    <div class="producto" data-cat="sorrentinos">
+      <div class="producto-img">🥟</div>
+      <div class="producto-info">
+        <div class="producto-nombre">Sorrentinos de Osobuco</div>
+        <div class="producto-origen">📍 Estofado 8hs, sabor intenso</div>
+        <div class="producto-footer">
+          <div class="producto-precio">$15.000 <span>/ docena</span></div>
+          <button class="agregar-btn" onclick="agregar(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ñoquis de Papa -->
+    <div class="producto" data-cat="noquis promo">
+      <div class="producto-img">🥔
+        <span class="producto-badge">Nuevo</span>
+      </div>
+      <div class="producto-info">
+        <div class="producto-nombre">Ñoquis de Papa</div>
+        <div class="producto-origen">📍 Papas andinas, textura suave</div>
+        <div class="producto-footer">
+          <div class="producto-precio">$6.000 <span>/ ½ kg</span></div>
+          <button class="agregar-btn" onclick="agregar(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Salsa Bolognesa -->
+    <div class="producto" data-cat="salsas promo">
+      <div class="producto-img">🍖
+        <span class="producto-badge">Recomendada</span>
+      </div>
+      <div class="producto-info">
+        <div class="producto-nombre">Salsa a la Bolognesa</div>
+        <div class="producto-origen">📍 Carne premium, cocción 6hs</div>
+        <div class="producto-footer">
+          <div class="producto-precio">$6.500 <span>/ pote 500ml</span></div>
+          <button class="agregar-btn" onclick="agregar(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HORARIOS DE ATENCIÓN -->
+<section class="section" id="horarios">
+  <div class="section-header">
+    <h2>Horarios de atención</h2>
+    <p>Pedí tus pastas con anticipación</p>
+  </div>
+  <div class="horarios">
+    <h4>📅 Días de atención</h4>
+    <p><strong>Jueves · Viernes · Sábado</strong></p>
+    <p>🕘 10:00 a 13:00 hs</p>
+    <p>🕕 18:00 a 21:00 hs</p>
+    <p>📞 <a href="tel:2604665843" class="telefono">260 466-5843</a></p>
+    <p style="font-size: 0.85rem; margin-top: 0.8rem;">¡Hacé tu pedido por teléfono o WhatsApp!</p>
+  </div>
+</section>
+
+<!-- BANNER PROMOCIONAL -->
+<div style="padding: 0 3rem;">
+  <div class="banner-estacional">
+    <div class="banner-texto">
+      <h3>Combo Familiar</h3>
+      <p>2 docenas de sorrentinos (mezcla) + salsa boloñesa por solo $36.000</p>
+      <a href="#" class="btn-banner">Quiero este combo →</a>
+    </div>
+    <div class="banner-frutas">🍝🥟🍖</div>
+  </div>
+</div>
+
+<!-- PROCESO ARTESANAL -->
+<section class="proceso" id="proceso">
+  <div class="section-header">
+    <h2>Elaboración artesanal</h2>
+    <p>Recetas que pasan de generación en generación.</p>
+  </div>
+  <div class="proceso-grid">
+    <div class="paso">
+      <div class="paso-icono">🥚</div>
+      <h4>Ingredientes frescos</h4>
+      <p>Huevos de campo, harina 0000 y vegetales de estación seleccionados a mano.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-icono">👩‍🍳</div>
+      <h4>Amasado a mano</h4>
+      <p>Cada masa se amasa y estira manualmente para lograr la textura perfecta.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-icono">⏲️</div>
+      <h4>Cocciones lentas</h4>
+      <p>Salsas que se cocinan durante horas para potenciar todos los sabores.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-icono">🚚</div>
+      <h4>Envío a domicilio</h4>
+      <p>Preparación el día del envío para máxima frescura en tu casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section" id="testimonios">
+  <div class="section-header">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <p>Más de 1.800 familias ya disfrutan nuestras pastas semanalmente.</p>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio">
+      <div class="estrellas">★★★★★</div>
+      <p>"Los sorrentinos de osobuco son increíbles. Se nota que son hechos con amor y paciencia. La salsa boloñesa perfecta."</p>
+      <div class="testimonio-autor">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="autor-nombre">Carolina M.</div>
+          <div class="autor-ciudad">Palermo, CABA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio">
+      <div class="estrellas">★★★★★</div>
+      <p>"Los ñoquis de papa me transportaron a la cocina de mi abuela. Frescos, suaves, con la salsa justa. Volveré a pedir."</p>
+      <div class="testimonio-autor">
+        <div class="avatar">👨</div>
+        <div>
+          <div class="autor-nombre">Javier L.</div>
+          <div class="autor-ciudad">Belgrano, CABA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio">
+      <div class="estrellas">★★★★★</div>
+      <p>"Pedí el combo familiar y fue un éxito en casa. Los sorrentinos de jamón y queso son adictivos. Recomiendo 100%."</p>
+      <div class="testimonio-autor">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="autor-nombre">Mariana G.</div>
+          <div class="autor-ciudad">San Isidro, PBA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contacto">
+  <h2>¿Querés ofertas exclusivas?</h2>
+  <p>Suscribite y recibí combos especiales, novedades y días de promoción.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="tu@email.com">
+    <button onclick="suscribir()">Suscribirme</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">🍝 Pastas Normandía</div>
+    <p class="footer-desc">Pastas frescas artesanales desde 1985. Elaboración diaria con ingredientes de primera calidad.</p>
+  </div>
+  <div>
+    <h5>Productos</h5>
+    <ul>
+      <li><a href="#">Sorrentinos</a></li>
+      <li><a href="#">Ñoquis</a></li>
+      <li><a href="#">Salsas</a></li>
+      <li><a href="#">Combos</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Pastas Normandía</h5>
+    <ul>
+      <li><a href="#">Nuestra historia</a></li>
+      <li><a href="#">Recetas</a></li>
+      <li><a href="#">Proveedores</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Ayuda</h5>
+    <ul>
+      <li><a href="#">Envíos</a></li>
+      <li><a href="#">Preguntas frecuentes</a></li>
+      <li><a href="#">Términos</a></li>
+      <li><a href="#">WhatsApp</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Pastas Normandía. Todos los derechos reservados.</span>
+  <span>Hecho con 🍅 en Argentina</span>
+</div>
+
+<!-- NOTIFICACIÓN -->
+<div class="notif" id="notif">✅ ¡Producto agregado al carrito!</div>
+
+<!-- BOTÓN WHATSAPP FLOTANTE -->
+<a href="https://wa.me/5492604665843?text=Hola%20Pastas%20Normandía%2C%20quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank">
+  💬
+</a>
+
+<script>
+  let carrito = 0;
+
+  function agregar(btn) {
+    carrito++;
+    const navCarrito = document.querySelector('.nav-carrito');
+    navCarrito.textContent = '🛒 Carrito (' + carrito + ')';
+    btn.textContent = '✓';
+    btn.style.background = '#6b8c5c';
+    setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1200);
+    mostrarNotif();
+  }
+
+  function mostrarNotif() {
+    const notif = document.getElementById('notif');
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 2500);
+  }
+
+  function filtrar(btn, cat) {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    document.querySelectorAll('.producto').forEach(p => {
+      if (cat === 'todos' || (p.dataset.cat && p.dataset.cat.includes(cat))) {
+        p.style.display = '';
+        p.style.opacity = '1';
+        p.style.pointerEvents = '';
+      } else {
+        p.style.opacity = '0.25';
+        p.style.pointerEvents = 'none';
+      }
+    });
+  }
+
+  function suscribir() {
+    const input = document.querySelector('.newsletter-form input');
+    if (input.value.includes('@')) {
+      const btn = document.querySelector('.newsletter-form button');
+      btn.textContent = '¡Listo! 🎉';
+      btn.style.background = '#6b8c5c';
+      input.value = '';
+      setTimeout(() => { btn.textContent = 'Suscribirme'; btn.style.background = ''; }, 3000);
+    } else {
+      alert('Por favor, ingresá un email válido');
+    }
+  }
+</script>
+
+</body>
+</html>
